@@ -37,7 +37,7 @@ function keyPressed() {
 }
 
 let pauseW = 200
-let pauseH = 420
+let pauseH = 550
 
 function shadeScreen() {
     fill(0, 0, 0, 180)
@@ -50,7 +50,7 @@ function drawPauseMenu(sss) {
     fill(colours.bg)
     stroke(colours.text)
     strokeWeight(5)
-    rect(centre.x, centre.y+20, pauseW, pauseH)
+    rect(centre.x, centre.y+50, pauseW, pauseH)
 
     fill(colours.text)
     stroke(255)
@@ -73,7 +73,7 @@ let newGameButton;
 let names = {}
 
 function loadPauseMenu() {
-    uiPos = { x: centre.x, y: centre.y - pauseH * 0.4 }
+    uiPos = { x: centre.x, y: centre.y - pauseH * 0.35 }
 
     uiElt(createDiv, 'Player 1 Name')
     names.p1 = uiElt(createInput, 'Player 1')
@@ -114,26 +114,46 @@ function loadPauseMenu() {
     }
     setGoals.selected('5 goals')
 
+    
+    uiElt(createDiv, 'Ice Colour')
+    let rinkColSelect = uiElt(createColorPicker, colours.rink)
+    rinkColSelect.changed(function () {
+        colours.rink = rinkColSelect.value()
+    })
+
+    uiElt(createDiv, 'Rink Line Colour')
+    let lineColSelect = uiElt(createColorPicker, colours.rinkLines)
+    lineColSelect.changed(function () {
+        colours.rinkLines = lineColSelect.value()
+    })
+
     let beginButton = uiElt(createButton, 'Start Game')
     beginButton.mousePressed(function () {
-        currentMode = 'Play'
+        if (currentMode=='Play') {
+            //closePauseMenu()
+            //endGame()
+        } else {
+            currentMode = 'Play'
 
-        if (setTimer.selected()!='No Time Limit') {
-        
-            let mins = Number(setTimer.selected().substring(0, 1))
-            gameTimer = (mins*60)*1000
-            
+            if (setTimer.selected() != 'No Time Limit') {
+
+                let mins = Number(setTimer.selected().substring(0, 1))
+                gameTimer = (mins * 60) * 1000
+
+            }
+
+            if (setGoals.selected() != 'No Goal Limit') {
+
+                maxGoals = Number(setGoals.selected().substring(0, 1))
+                console.log(`max goals: ${maxGoals}`)
+
+            }
+
+            closePauseMenu()
         }
-
-        if (setGoals.selected()!='No Goal Limit') {
         
-            maxGoals = Number(setGoals.selected().substring(0, 1))
-            console.log(`max goals: ${maxGoals}`)
-            
-        }
-
-        closePauseMenu()
     })
+
 
     newGameButton = createButton('New Game')
     newGameButton.style('color', colours.text)
