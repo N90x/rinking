@@ -4,6 +4,8 @@ const margin = 20
 const baseDimensions = { w: 640, h: 360 }
 
 let colours = {
+  rink: '#ffffff',
+  rinkLines: '#b83c3c',
   bg: '#7eb3ca',
   player1: '#4c6091',
   player2: '#a52b2b',
@@ -18,7 +20,7 @@ let colours = {
 function preload() { loadImages() }
 let scl;
 
-let fontName = 'Gadugi'
+let fontName = 'Gill Sans Nova'
 
 function setup() {
   scl = Math.min((windowWidth - margin) / baseDimensions.w, (windowHeight - margin) / baseDimensions.h);
@@ -56,14 +58,18 @@ function windowResized() {
 let currentMode = 'Menu'
 
 function draw() {
-  background(colours.bg);
+  
   //noSmooth()
 
   if (currentMode == 'Menu') {
+    background(colours.bg);
     drawPauseMenu('A Rinking Game')
   } else {
+    background(colours.rink);
+    push()
+    tint(colours.rinkLines)
     image(images.rink, centre.x, centre.y, width, height)
-
+    pop()
     for (let player of players) {
       player.draw()
     }
