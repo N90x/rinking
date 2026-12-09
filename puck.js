@@ -80,6 +80,8 @@ class Puck {
                 this.resetPos(lastGoalSide)
                 for (let player of players) { player.resetPos() }
 
+                restartGame()
+
             }
         } else {
             // decrease time if limit set
@@ -174,4 +176,14 @@ function goal(side) {
     lastGoalSide = side
     goalTimer = GOALTIME
     goalTimerActive = true
+
+    if(side){haltGameForGoal()}
+}
+
+function haltGameForGoal() {
+    puck.body.frictionAir = 0.5
+}
+
+function restartGame() {
+    puck.body.frictionAir = 0.004
 }
